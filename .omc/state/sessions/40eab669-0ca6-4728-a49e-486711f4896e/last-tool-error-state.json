@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"python3 - <<'EOF'\\nimport json, re\\nnew = {\\n 'ru': {'text': 'На этой странице собраны документы Qadam School для проверки в рамках государственной аттестации. Документы хранятся в Google ...",
+  "error": "Exit code 128\n src/locales/kz.json | 16 +++-----------\n src/locales/ru.json | 63 ++++++++++++++++++++++-------------------------------\n 2 files changed, 29 insertions(+), 50 deletions(-)\nfatal: pathspec 'public/docs/attestation/.gitkeep' did not match any files",
+  "timestamp": "2026-11-26T10:17:16.535Z",
+  "retry_count": 1
+}

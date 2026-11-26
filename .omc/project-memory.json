@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1793710317361,
+  "lastScanned": 1795687624925,
   "projectRoot": "/Users/almazamanzholuly/Documents/qadam/qadam-landing",
   "techStack": {
     "languages": [
@@ -29,7 +29,7 @@
     "runtime": null
   },
   "build": {
-    "buildCommand": "cd /Users/almazamanzholuly/Documents/qadam/qadam-landing; python3 - <<'EOF'\np='src/components/schoolHeader.vue'; s=open(p).read()\nold=\"\"\"active-class=\"text-orange-500\">{{ $t('register.nav') }}</router-link>\n                        </li>\"\"\"\nassert s.count(old)==1\ns=s.replace(old, old+\"\"\"\n                        <li class=\"font-bold\">\n                            <router-link to=\"/attestation\" class=\"hover:text-orange-500\"\n                                active-class=\"text-orange-500\">{{ $t('attestation.nav') }}</router-link>\n                        </li>\"\"\")\nopen(p,'w').write(s)\nEOF\nD=/private/tmp/claude-501/-Users-almazamanzholuly-Documents-qadam-qadam-landing/d6d988f1-8051-4f0b-b27f-11a61c813509/scratchpad; (npx vite --port 5184 >/dev/null 2>&1 &); sleep 3\ncat > $D/nav.mjs <<'EOF'\nconst { chromium } = await import(process.argv[2]);\nconst b = await chromium.launch();\nfor (const w of [390, 1440]) {\n  const p = await b.newPage({ viewport: { width: w, height: 900 } });\n  await p.goto('http://localhost:5184/'); await p.waitForTimeout(1200);\n  await p.locator('header button, button[aria-label]').filter({ has: p.locator('svg, img') }).last().click().catch(() => {});\n  await p.waitForTimeout(600);\n  const link = p.locator('a[href=\"/attestation\"]').first();\n  console.log(w, 'menu link visible:', await link.isVisible());\n  await p.screenshot({ path: `${process.argv[3]}/nav-${w}.png` });\n  if (await link.isVisible()) { await link.click(); await p.waitForTimeout(1000); console.log('   navigated to', new URL(p.url()).pathname); }\n}\nawait b.close();\nEOF\nnode $D/nav.mjs /Users/almazamanzholuly/.npm/_npx/6bcb61ec6d5aea22/node_modules/playwright/index.mjs $D; pkill -f \"vite --port 5184\"; npm run build 2>&1 | grep -E \"built|rror\"",
+    "buildCommand": "git diff --stat && npm run build 2>&1 | tail -3",
     "testCommand": null,
     "lintCommand": null,
     "devCommand": "npm run dev",
@@ -60,7 +60,7 @@
       "path": "dist",
       "purpose": "Distribution/build output",
       "fileCount": 3,
-      "lastAccessed": 1793710317355,
+      "lastAccessed": 1795687624917,
       "keyFiles": [
         "favicon.svg",
         "index.html",
@@ -71,7 +71,7 @@
       "path": "public",
       "purpose": "Public files",
       "fileCount": 2,
-      "lastAccessed": 1793710317357,
+      "lastAccessed": 1795687624917,
       "keyFiles": [
         "favicon.svg",
         "vite.svg"
@@ -81,7 +81,7 @@
       "path": "src",
       "purpose": "Source code",
       "fileCount": 3,
-      "lastAccessed": 1793710317357,
+      "lastAccessed": 1795687624919,
       "keyFiles": [
         "App.vue",
         "main.js",
@@ -91,30 +91,44 @@
     "dist/assets": {
       "path": "dist/assets",
       "purpose": "Static assets",
-      "fileCount": 39,
-      "lastAccessed": 1793710317358,
+      "fileCount": 53,
+      "lastAccessed": 1795687624919,
       "keyFiles": [
-        "DSC09934-WW6HGHBV.png",
-        "IMG_2336-BRCO7rVi.png",
-        "IMG_3364-DwgfJ4PD.png"
+        "AcademicPage-DfRjjjQP.js",
+        "AttestationPage-B0IPuUeb.js",
+        "DSC09934-DQoKhm8L.webp"
       ]
+    },
+    "dist/docs": {
+      "path": "dist/docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1795687624920,
+      "keyFiles": []
+    },
+    "public/docs": {
+      "path": "public/docs",
+      "purpose": "Documentation",
+      "fileCount": 0,
+      "lastAccessed": 1795687624920,
+      "keyFiles": []
     },
     "src/assets": {
       "path": "src/assets",
       "purpose": "Static assets",
       "fileCount": 74,
-      "lastAccessed": 1793710317358,
+      "lastAccessed": 1795687624920,
       "keyFiles": [
         "Clip path group.svg",
-        "DSC09934.png",
+        "DSC09934.webp",
         "Frame 84.svg"
       ]
     },
     "src/components": {
       "path": "src/components",
       "purpose": "UI components",
-      "fileCount": 39,
-      "lastAccessed": 1793710317359,
+      "fileCount": 40,
+      "lastAccessed": 1795687624920,
       "keyFiles": [
         "AcademicHero.vue",
         "Card.vue",
@@ -124,26 +138,26 @@
     "src/views": {
       "path": "src/views",
       "purpose": "View templates",
-      "fileCount": 9,
-      "lastAccessed": 1793710317359,
+      "fileCount": 11,
+      "lastAccessed": 1795687624920,
       "keyFiles": [
         "AcademicPage.vue",
-        "EnrollmentPage.vue",
-        "ExtraPage.vue"
+        "AttestationPage.vue",
+        "EnrollmentPage.vue"
       ]
     }
   },
   "hotPaths": [
     {
       "path": "src/views/AttestationPage.vue",
-      "accessCount": 2,
-      "lastAccessed": 1793713012844,
+      "accessCount": 1,
+      "lastAccessed": 1795688230365,
       "type": "file"
     },
     {
-      "path": "src/components/registerForm.vue",
+      "path": "src/locales/ru.json",
       "accessCount": 1,
-      "lastAccessed": 1793710458485,
+      "lastAccessed": 1795688254414,
       "type": "file"
     }
   ],
