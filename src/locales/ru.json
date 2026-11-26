@@ -387,6 +387,7 @@
         "sections": "Разделы",
         "contact": "Контакт для комиссии",
         "folder": "Папка Google Drive",
-        "openSection": "Весь раздел в Google Drive"
+        "openSection": "Весь раздел в Google Drive",
+        "openAll": "Все документы в Google Drive"
     }
 }

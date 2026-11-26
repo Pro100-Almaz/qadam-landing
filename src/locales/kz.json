@@ -386,6 +386,7 @@
     "sections": "Бөлімдер",
     "contact": "Комиссияға арналған байланыс",
     "folder": "Google Drive қалтасы",
-    "openSection": "Бөлім толығымен Google Drive-та"
+    "openSection": "Бөлім толығымен Google Drive-та",
+    "openAll": "Барлық құжаттар Google Drive-та"
   }
 }

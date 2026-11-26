@@ -20,6 +20,8 @@
                                     </a>
                                 </li>
                             </ol>
+                            <a :href="href({ id: ROOT, type: 'folder' })" target="_blank" rel="noopener"
+                                class="inline-block mt-6 font-semibold underline underline-offset-4 hover:text-[#E87C43]">{{ t('attestation.openAll') }}</a>
                             <div class="mt-10 flex flex-col gap-2 text-sm">
                                 <p class="font-bold">{{ t('attestation.contact') }}</p>
                                 <a href="tel:+77750072377" class="hover:text-[#E87C43]">+7 775 007 23 77</a>
@@ -52,6 +54,8 @@
                             </section>
 
                             <div class="lg:hidden flex flex-col gap-2">
+                                <a :href="href({ id: ROOT, type: 'folder' })" target="_blank" rel="noopener"
+                                    class="mb-6 font-semibold underline underline-offset-4 hover:text-[#E87C43] w-fit">{{ t('attestation.openAll') }}</a>
                                 <p class="font-bold">{{ t('attestation.contact') }}</p>
                                 <a href="tel:+77750072377" class="text-xl font-bold hover:text-[#E87C43] w-fit">+7 775 007 23 77</a>
                             </div>
@@ -71,8 +75,9 @@ import schoolFooter from '../components/schoolFooter.vue';
 
 const { t, locale } = useI18n();
 
-// Documents live in the school's shared Google Drive folder:
-// https://drive.google.com/drive/folders/1lpt176KcdSZIsbARL4cAK1dx0nlij4Up
+// Documents live in the school's shared Google Drive folder (linked as "all documents",
+// so sections added in Drive but not listed below are still reachable).
+const ROOT = '1lpt176KcdSZIsbARL4cAK1dx0nlij4Up';
 // `id` is the Drive folder/file id; `type` is 'folder' or the file extension.
 const F = (id, ru, kz) => ({ id, type: 'folder', title: { ru, kz } });
 const D = (id, type, ru, kz) => ({ id, type, title: { ru, kz } });
